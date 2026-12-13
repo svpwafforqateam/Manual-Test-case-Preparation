@@ -1,0 +1,421 @@
+{
+  "runId": "run_2026-12-13T09-53-46",
+  "generatedAt": "2026-12-13T09:53:47.104Z",
+  "mode": "existing",
+  "featureName": "Customer Feedback Notification Settings",
+  "deliverables": {
+    "excelPath": "/Users/vinothpandian/Documents/Test case prompt Updating /outputs/Customer_Feedback_Notification_Settings_TestCases.xlsx",
+    "htmlReportPath": "/Users/vinothpandian/Documents/Test case prompt Updating /outputs/validation-report.html",
+    "auditSummaryPath": "/Users/vinothpandian/Documents/Test case prompt Updating /outputs/audit-summary.md"
+  },
+  "stages": {
+    "stage1": {
+      "status": "PASS",
+      "summary": {
+        "scenarioCount": 2,
+        "subScenarioCount": 4,
+        "errorCount": 0,
+        "warningCount": 0,
+        "infoCount": 0
+      },
+      "issues": []
+    },
+    "stage2": {
+      "status": "PASS",
+      "summary": {
+        "totalFiles": 2,
+        "validFiles": 2,
+        "warningFiles": 0,
+        "invalidFiles": 0,
+        "totalChunks": 2
+      }
+    },
+    "stage3": {
+      "status": "PASS",
+      "summary": {
+        "totalImages": 1,
+        "validImages": 1,
+        "warningImages": 0,
+        "invalidImages": 0,
+        "visionInspectedImages": 0,
+        "totalUiElements": 0
+      }
+    },
+    "stage4": {
+      "status": "PASS",
+      "summary": {
+        "totalScenarios": 2,
+        "totalPlannedSubScenarios": 4,
+        "totalRequirements": 19,
+        "totalWorkPackages": 6,
+        "estimatedMinTestCases": 71
+      }
+    },
+    "stage5": {
+      "status": "PASS",
+      "slicesCompleted": 1,
+      "slicesTotal": 1,
+      "testCaseCount": 5
+    },
+    "stage6": {
+      "stage": "stage6_testcase_validation",
+      "status": "FAIL",
+      "repairAttempt": 0,
+      "semanticAuditPerformed": false,
+      "scores": {
+        "qualityScore": 48,
+        "scenarioCoveragePct": 100,
+        "requirementCoveragePct": 74,
+        "techniqueCoveragePct": 100,
+        "dimensionCoveragePct": 100,
+        "hallucinationRiskCount": 0,
+        "duplicateCount": 0
+      },
+      "counts": {
+        "totalTestCases": 5,
+        "errorCount": 5,
+        "warningCount": 4,
+        "infoCount": 0
+      },
+      "failingScenarioIds": [
+        "SCN_01",
+        "SCN_02"
+      ],
+      "defects": [
+        {
+          "defectId": "DEF-0001",
+          "ruleId": "VAL-008",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "ERROR",
+          "scenarioId": "SCN_01",
+          "message": "Uncovered requirement REQ-005 (SCN_01#BR_1): \"Leading and trailing spaces around comma-separated email addresses must be trimmed before validation.\"",
+          "evidence": "REQ-005",
+          "remediation": "Add concrete test case(s) covering REQ-005 and cite \"REQ-005\" in sourceRefs."
+        },
+        {
+          "defectId": "DEF-0002",
+          "ruleId": "VAL-008",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "ERROR",
+          "scenarioId": "SCN_01",
+          "message": "Uncovered requirement REQ-010 (SCN_01#VAL_4): \"Exact value constraint: 120 characters\"",
+          "evidence": "REQ-010",
+          "remediation": "Add concrete test case(s) covering REQ-010 and cite \"REQ-010\" in sourceRefs."
+        },
+        {
+          "defectId": "DEF-0003",
+          "ruleId": "VAL-008",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "ERROR",
+          "scenarioId": "SCN_02",
+          "message": "Uncovered requirement REQ-015 (SCN_02#BR_1): \"Zero (0) delay means send immediately upon POS invoice checkout completion.\"",
+          "evidence": "REQ-015",
+          "remediation": "Add concrete test case(s) covering REQ-015 and cite \"REQ-015\" in sourceRefs."
+        },
+        {
+          "defectId": "DEF-0004",
+          "ruleId": "VAL-008",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "ERROR",
+          "scenarioId": "SCN_02",
+          "message": "Uncovered requirement REQ-016 (SCN_02#BR_2): \"Rapid double-clicking Save Changes must trigger only 1 PUT request (button enters loading state).\"",
+          "evidence": "REQ-016",
+          "remediation": "Add concrete test case(s) covering REQ-016 and cite \"REQ-016\" in sourceRefs."
+        },
+        {
+          "defectId": "DEF-0005",
+          "ruleId": "VAL-008",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "ERROR",
+          "scenarioId": "SCN_02",
+          "message": "Uncovered requirement REQ-019 (SCN_02#VAL_3): \"Exact value constraint: 403 Forbidden\"",
+          "evidence": "REQ-019",
+          "remediation": "Add concrete test case(s) covering REQ-019 and cite \"REQ-019\" in sourceRefs."
+        },
+        {
+          "defectId": "DEF-0006",
+          "ruleId": "VAL-009",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "WARNING",
+          "scenarioId": "SCN_01",
+          "message": "Exact value/copy \"5322 email\" from spec (CON-006) was not explicitly verified in any test case for SCN_01.",
+          "evidence": "Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error \"Maximum 5 recipi",
+          "remediation": "Include exact value \"5322 email\" in Test Data or Expected Result for SCN_01."
+        },
+        {
+          "defectId": "DEF-0007",
+          "ruleId": "VAL-009",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "WARNING",
+          "scenarioId": "SCN_01",
+          "message": "Exact value/copy \"5 emails\" from spec (CON-007) was not explicitly verified in any test case for SCN_01.",
+          "evidence": "Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error \"Maximum 5 recipi",
+          "remediation": "Include exact value \"5 emails\" in Test Data or Expected Result for SCN_01."
+        },
+        {
+          "defectId": "DEF-0008",
+          "ruleId": "VAL-009",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "WARNING",
+          "scenarioId": "SCN_01",
+          "message": "Exact value/copy \"121 characters\" from spec (CON-008) was not explicitly verified in any test case for SCN_01.",
+          "evidence": "Email Subject field allows 1 to 120 characters; entering 121 characters blocks submission with \"Subject cannot exceed 120 characters\".",
+          "remediation": "Include exact value \"121 characters\" in Test Data or Expected Result for SCN_01."
+        },
+        {
+          "defectId": "DEF-0009",
+          "ruleId": "VAL-009",
+          "layer": "deterministic",
+          "category": "coverage",
+          "severity": "WARNING",
+          "scenarioId": "SCN_01",
+          "message": "Exact value/copy \"Duplicate email address detected\" from spec (CON-010) was not explicitly verified in any test case for SCN_01.",
+          "evidence": "Duplicate email addresses in the recipient list are rejected with \"Duplicate email address detected\".",
+          "remediation": "Include exact value \"Duplicate email address detected\" in Test Data or Expected Result for SCN_01."
+        }
+      ],
+      "scenarioCoverage": [
+        {
+          "scenarioId": "SCN_01",
+          "title": "Enable & Configure Feedback Email Notification",
+          "caseCount": 3,
+          "subScenarioCount": 2,
+          "coveredRequirementIds": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009"
+          ],
+          "uncoveredRequirementIds": [
+            "REQ-005",
+            "REQ-010"
+          ],
+          "techniquesCovered": [],
+          "dimensionsCovered": [],
+          "status": "PARTIAL"
+        },
+        {
+          "scenarioId": "SCN_02",
+          "title": "SMS Feedback Trigger & Plan/Role Access Control",
+          "caseCount": 2,
+          "subScenarioCount": 2,
+          "coveredRequirementIds": [
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-014",
+            "REQ-017",
+            "REQ-018"
+          ],
+          "uncoveredRequirementIds": [
+            "REQ-015",
+            "REQ-016",
+            "REQ-019"
+          ],
+          "techniquesCovered": [],
+          "dimensionsCovered": [],
+          "status": "PARTIAL"
+        }
+      ],
+      "requirementTraceability": [
+        {
+          "reqId": "REQ-001",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#AC_1",
+          "text": "Toggling \"Enable Feedback Notification\" ON reveals Email Notification section and enables the Save Changes button.",
+          "coveringCaseIds": [
+            "TC_001",
+            "TC_002",
+            "TC_003"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-002",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#AC_2",
+          "text": "Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error \"Maximum 5 recipient email addresses allowed\".",
+          "coveringCaseIds": [
+            "TC_002"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-003",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#AC_3",
+          "text": "Email Subject field allows 1 to 120 characters; entering 121 characters blocks submission with \"Subject cannot exceed 120 characters\".",
+          "coveringCaseIds": [
+            "TC_003"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-004",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#AC_4",
+          "text": "Clicking \"Save Changes\" sends PUT /api/v1/settings/feedback, persists settings across F5 refresh, and shows toast \"Feedback settings saved successfully\".",
+          "coveringCaseIds": [
+            "TC_001"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-005",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#BR_1",
+          "text": "Leading and trailing spaces around comma-separated email addresses must be trimmed before validation.",
+          "coveringCaseIds": [],
+          "status": "GAP"
+        },
+        {
+          "reqId": "REQ-006",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#BR_2",
+          "text": "Duplicate email addresses in the recipient list are rejected with \"Duplicate email address detected\".",
+          "coveringCaseIds": [
+            "TC_002"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-007",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#VAL_1",
+          "text": "Exact value constraint: Maximum 5 recipient email addresses allowed",
+          "coveringCaseIds": [
+            "TC_002"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-008",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#VAL_2",
+          "text": "Exact value constraint: Subject cannot exceed 120 characters",
+          "coveringCaseIds": [
+            "TC_003"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-009",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#VAL_3",
+          "text": "Exact value constraint: Feedback settings saved successfully",
+          "coveringCaseIds": [
+            "TC_001"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-010",
+          "scenarioId": "SCN_01",
+          "sourceRef": "SCN_01#VAL_4",
+          "text": "Exact value constraint: 120 characters",
+          "coveringCaseIds": [],
+          "status": "GAP"
+        },
+        {
+          "reqId": "REQ-011",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#AC_1",
+          "text": "Dispatch Delay field accepts integer hours from 0 to 72 (default 2 hours); negative values or values above 72 show \"Delay must be between 0 and 72 hours\".",
+          "coveringCaseIds": [
+            "TC_004"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-012",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#AC_2",
+          "text": "Lite plan accounts see SMS section locked with upgrade CTA and cannot enable SMS feedback.",
+          "coveringCaseIds": [
+            "TC_005"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-013",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#AC_3",
+          "text": "Receptionist and Staff roles have Save Changes hidden/disabled in UI and receive HTTP 403 Forbidden if invoking PUT /api/v1/settings/feedback directly.",
+          "coveringCaseIds": [
+            "TC_005"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-014",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#AC_4",
+          "text": "Clicking Cancel with unsaved edits opens an unsaved-changes confirmation modal before discarding changes.",
+          "coveringCaseIds": [
+            "TC_005"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-015",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#BR_1",
+          "text": "Zero (0) delay means send immediately upon POS invoice checkout completion.",
+          "coveringCaseIds": [],
+          "status": "GAP"
+        },
+        {
+          "reqId": "REQ-016",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#BR_2",
+          "text": "Rapid double-clicking Save Changes must trigger only 1 PUT request (button enters loading state).",
+          "coveringCaseIds": [],
+          "status": "GAP"
+        },
+        {
+          "reqId": "REQ-017",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#VAL_1",
+          "text": "Exact value constraint: Delay must be between 0 and 72 hours",
+          "coveringCaseIds": [
+            "TC_004"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-018",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#VAL_2",
+          "text": "Exact value constraint: 72 hours",
+          "coveringCaseIds": [
+            "TC_004"
+          ],
+          "status": "COVERED"
+        },
+        {
+          "reqId": "REQ-019",
+          "scenarioId": "SCN_02",
+          "sourceRef": "SCN_02#VAL_3",
+          "text": "Exact value constraint: 403 Forbidden",
+          "coveringCaseIds": [],
+          "status": "GAP"
+        }
+      ],
+      "techniqueCounts": {},
+      "dimensionCounts": {},
+      "durationMs": 3
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "TECH_EP",
+    "code": "EP",
+    "name": "Equivalence Partitioning",
+    "description": "Partition inputs into valid and invalid equivalence classes (e.g., valid characters vs. invalid symbols; valid email vs. malformed syntax).",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_BVA",
+    "code": "BVA",
+    "name": "Boundary Value Analysis",
+    "description": "Test 2-point and 3-point boundaries: Min, Min-1, Min+1, Max, Max-1, Max+1, Zero, and Negative limits.",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_DT",
+    "code": "DT",
+    "name": "Decision Table Testing",
+    "description": "Construct condition/rule combinations for complex business rules, pricing tiers, conditional discounts, and compound permissions.",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_ST",
+    "code": "ST",
+    "name": "State Transition Testing",
+    "description": "Validate all lifecycle state changes, valid triggers, and blocked/illegal state jumps (e.g., Draft -> Active -> Inactive -> Archived -> Deleted).",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_UC",
+    "code": "UC",
+    "name": "Use Case & User Journey Flow",
+    "description": "Test end-to-end real-world user workflows and multi-step business transactions from start to finish.",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_EG",
+    "code": "EG",
+    "name": "Error Guessing & Defensive Testing",
+    "description": "Anticipate developer blind spots, unexpected inputs, rapid double-clicks, session timeouts, unsupported file formats, and boundary overflows.",
+    "defaultPass": "dimensions"
+  },
+  {
+    "id": "TECH_PW",
+    "code": "PW",
+    "name": "Pairwise / Combinatorial Testing",
+    "description": "Test high-impact multi-filter, search, and dropdown combinations without redundant test explosion.",
+    "defaultPass": "dimensions"
+  },
+  {
+    "id": "TECH_DA",
+    "code": "DA",
+    "name": "Domain Analysis & Interdependent Variables",
+    "description": "Validate coupled field logic (e.g., Start Date <= End Date, Min Price <= Max Price, Deposit <= Total Amount).",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_CRUD",
+    "code": "CRUD",
+    "name": "CRUD & Full Lifecycle Matrix",
+    "description": "Validate Create, Read, Update, Soft Delete, Hard Delete, Restore, Cancel, Duplicate, and Bulk Actions.",
+    "defaultPass": "functional"
+  },
+  {
+    "id": "TECH_CTM",
+    "code": "CTM",
+    "name": "Classification Tree Method",
+    "description": "Deconstruct multi-dimensional business parameters into tree-based test combinations.",
+    "defaultPass": "dimensions"
+  }
+]

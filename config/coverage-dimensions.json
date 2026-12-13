@@ -1,0 +1,176 @@
+{
+  "dimensions": [
+    {
+      "id": "DIM_01",
+      "name": "Positive / Happy Path Flows",
+      "pass": "functional",
+      "alwaysApplicable": true,
+      "keywords": [],
+      "description": "Standard valid workflows, default settings, and successful operations."
+    },
+    {
+      "id": "DIM_02",
+      "name": "Negative & Abuse Scenarios",
+      "pass": "dimensions",
+      "alwaysApplicable": true,
+      "keywords": [],
+      "description": "Mandatory field bypass, invalid formats, special character abuse, unauthorized operations."
+    },
+    {
+      "id": "DIM_03",
+      "name": "Functional & Business Logic",
+      "pass": "functional",
+      "alwaysApplicable": true,
+      "keywords": [],
+      "description": "Core calculations, business rules, discount caps, tax-inclusive/exclusive calculations, and rounding rules."
+    },
+    {
+      "id": "DIM_04",
+      "name": "Boundary Value Analysis & Extremes",
+      "pass": "functional",
+      "alwaysApplicable": true,
+      "keywords": [],
+      "description": "Max text length, numeric capacity, zero values, empty states, and pagination edges."
+    },
+    {
+      "id": "DIM_05",
+      "name": "Concurrency, Race Conditions & Rapid Actions",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["submit", "save", "pay", "book", "confirm", "create", "update", "delete", "button", "concurrent", "simultaneous"],
+      "description": "Double-clicking Submit or Pay, debouncing validation, simultaneous edits by two users."
+    },
+    {
+      "id": "DIM_06",
+      "name": "Data Validation, Unicode & Security Injections",
+      "pass": "dimensions",
+      "alwaysApplicable": true,
+      "keywords": ["input", "text", "name", "email", "message", "search", "comment", "note", "field"],
+      "description": "Leading/trailing whitespace trimming, XSS strings (<script>), SQLi characters, Emojis, and RTL text."
+    },
+    {
+      "id": "DIM_07",
+      "name": "Role-Based Access Control (RBAC) & Subscription Tiers",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["role", "admin", "staff", "manager", "receptionist", "permission", "plan", "enterprise", "premium", "standard", "lite", "welns"],
+      "description": "Feature availability across plan tiers, role restrictions, and direct URL bypass prevention."
+    },
+    {
+      "id": "DIM_08",
+      "name": "State Persistence & Browser Navigation",
+      "pass": "dimensions",
+      "alwaysApplicable": true,
+      "keywords": ["refresh", "reload", "back", "tab", "session", "persist", "save", "web", "browser"],
+      "description": "Browser refresh (F5), Back/Forward navigation, multi-tab synchronization, and session/JWT expiration."
+    },
+    {
+      "id": "DIM_09",
+      "name": "UI / UX & Screenshot Visual Parity",
+      "pass": "ui-addons",
+      "alwaysApplicable": false,
+      "keywords": ["ui", "ux", "layout", "screenshot", "figma", "responsive", "mobile", "viewport", "zoom", "button", "modal"],
+      "description": "Alignment, responsive viewports (Desktop, Tablet, Mobile), zoom levels (100%, 125%, 200%), truncated text, and loading/disabled states."
+    },
+    {
+      "id": "DIM_10",
+      "name": "Error Handling & Graceful Degradation",
+      "pass": "dimensions",
+      "alwaysApplicable": true,
+      "keywords": ["error", "toast", "banner", "api", "network", "offline", "timeout", "retry", "validation"],
+      "description": "Exact inline error copy, validation banners, toast feedback, slow network (3G), network drop, and API 4xx/5xx failure handling."
+    },
+    {
+      "id": "DIM_11",
+      "name": "Date, Timezone & Localization",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["date", "time", "timezone", "schedule", "appointment", "calendar", "dst", "expiry", "validity", "range", "hour"],
+      "description": "Leap year (Feb 29), month-end transitions, DST shifts, store timezone vs. browser timezone, and cross-timezone scheduling."
+    },
+    {
+      "id": "DIM_12",
+      "name": "Regression Impact & Backward Compatibility",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["legacy", "existing", "migration", "backward", "dependent", "sync", "regression", "history"],
+      "description": "Legacy record preservation, dependent module synchronization, and database migration safety."
+    },
+    {
+      "id": "DIM_13",
+      "name": "Multi-Location & Franchise Isolation",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["location", "branch", "outlet", "franchise", "hq", "head office", "multi-location", "store", "redeem"],
+      "description": "Switching active location/branch, HQ global settings vs. location overrides, cross-branch data isolation, cross-branch redemption."
+    },
+    {
+      "id": "DIM_14",
+      "name": "Plan Gating, Add-Ons & Downgrade Lifecycle",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["plan", "tier", "lite", "standard", "premium", "enterprise", "welns", "downgrade", "upgrade", "trial", "credit", "upsell", "lock"],
+      "description": "Feature lock/upsell modal for restricted tiers, plan downgrade data preservation, trial expiry, and SMS/WhatsApp/Email credit exhaustion."
+    },
+    {
+      "id": "DIM_15",
+      "name": "Granular Custom Roles, PII Masking & Permission Revocation",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["pii", "mask", "phone", "email", "export", "custom role", "revoke", "forbidden", "403", "permission", "staff"],
+      "description": "Granular View/Create/Edit/Delete/Export permissions, client phone/email masking, no PII leaks in URL/export, 403 enforcement, live revocation."
+    },
+    {
+      "id": "DIM_16",
+      "name": "Salon Financial, Tax & Billing Integrity",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["tax", "gst", "cgst", "sgst", "vat", "price", "amount", "payment", "refund", "void", "discount", "commission", "billing", "pos", "invoice", "wallet", "loyalty", "membership", "gift card", "currency"],
+      "description": "Multi-tax rules, split payments, partial refunds, voids, bill reopen, staff commission recalculations, rounding precision, multi-currency."
+    },
+    {
+      "id": "DIM_17",
+      "name": "Omnichannel Notifications & Public Client Flows",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["email", "sms", "whatsapp", "notification", "dlt", "template", "merge tag", "public", "link", "feedback", "online booking", "opt-out", "dnd", "token"],
+      "description": "Email/SMS (DLT, GSM-7 vs Unicode)/WhatsApp delivery & opt-out, public client links, expired/tampered tokens, duplicate submission prevention."
+    },
+    {
+      "id": "DIM_18",
+      "name": "Micro-Frontend / Host Integration, Downstream Sync & Audit Logs",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["micro-frontend", "mfe", "deep-link", "url", "sidebar", "angular", "php", "react", "audit", "activity", "report", "dashboard", "kpi", "calendar", "pos"],
+      "description": "Deep-linking, URL query sync, PHP/Angular host to React MFE sidebar handoff, shared auth, downstream sync to Reports/Dashboard/Calendar/POS/Audit logs."
+    },
+    {
+      "id": "DIM_19",
+      "name": "Print, Receipt & Email Rendering",
+      "pass": "dimensions",
+      "alwaysApplicable": false,
+      "keywords": ["print", "receipt", "thermal", "80mm", "58mm", "a4", "pdf", "email layout", "gmail", "outlook"],
+      "description": "A4 vs. Thermal Receipt (80mm/58mm) print formatting, PDF generation with long/Unicode text, transactional email client rendering."
+    }
+  ],
+  "uiAddonGroups": [
+    "Input Field Validation",
+    "Dropdown Field",
+    "Toggle (Enable / Disable)",
+    "Checkbox (Enable / Disable)",
+    "Single Select & Multi Select",
+    "Modals, Drawers & Confirmation Dialogs",
+    "Data Tables, Lists & Pagination",
+    "Search & Multi-Filter Bars",
+    "Date Pickers, Time Pickers & Date Range Selectors",
+    "File / Image Upload & Bulk Import / Export",
+    "Notification / Message Templates & Merge Tags",
+    "Phone Number & Currency / Numeric Inputs",
+    "Toasts, Inline Alerts, Tooltips & Skeleton Loaders",
+    "Tabs, Steppers / Multi-Step Wizards & Accordions",
+    "Specialized UI Controls (Radio, Star/NPS, Tags, Combobox)",
+    "Button Validation (Primary, Secondary, Destructive, States, Keyboard)",
+    "Mouse Hover & Cursor Validation",
+    "Responsive Viewports (1920/1440/1366/1024/768/390px) & Zoom (100/125/200%)"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "paths": {
+    "defaultInputDir": "inputs",
+    "defaultOutputDir": "outputs",
+    "defaultRunsDir": "runs"
+  },
+  "qualityGates": {
+    "minScenarioCoveragePct": 100,
+    "minRequirementCoveragePct": 100,
+    "minQualityScore": 80,
+    "maxBlockingErrors": 0,
+    "maxConfirmedHallucinations": 0,
+    "duplicateSimilarityThreshold": 0.85
+  },
+  "limits": {
+    "maxFileSizeMb": 25,
+    "maxImageSizeMb": 15,
+    "minImageWidthPx": 320,
+    "minImageHeightPx": 240,
+    "maxConcurrency": 3,
+    "maxRepairAttempts": 2,
+    "maxChunkChars": 12000
+  },
+  "supportedFileExtensions": [
+    ".md",
+    ".txt",
+    ".docx",
+    ".pdf",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".csv",
+    ".xlsx"
+  ],
+  "supportedImageExtensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp"
+  ],
+  "bannedCaseTitles": [
+    "functional",
+    "ui",
+    "ux",
+    "ui/ux",
+    "regression",
+    "positive",
+    "negative",
+    "smoke",
+    "sanity",
+    "integration",
+    "e2e",
+    "edge case",
+    "boundary",
+    "security",
+    "test case",
+    "happy path"
+  ],
+  "bannedTestDataPlaceholders": [
+    "valid data",
+    "invalid data",
+    "test data",
+    "test user",
+    "valid input",
+    "invalid input",
+    "sample data",
+    "dummy data",
+    "n/a",
+    "na",
+    "none",
+    "tbd",
+    "todo",
+    "etc",
+    "anything",
+    "some value",
+    "valid value",
+    "invalid value",
+    "enter data",
+    "appropriate data"
+  ],
+  "vagueExpectedResultPatterns": [
+    "^works? (properly|correctly|fine|as expected)\\.?$",
+    "^should work\\.?$",
+    "^as expected\\.?$",
+    "^pass(es)?\\.?$",
+    "^success(ful)?\\.?$",
+    "^valid\\.?$",
+    "^invalid\\.?$",
+    "^error shown\\.?$"
+  ],
+  "excel": {
+    "sheetNames": {
+      "testCases": "Test Cases",
+      "traceability": "Traceability Matrix",
+      "validationSummary": "Validation Summary"
+    },
+    "headerColor": "FF1E3A5F",
+    "headerFontColor": "FFFFFFFF",
+    "subScenarioTintA": "FFFFFFFF",
+    "subScenarioTintB": "FFF8FAFC",
+    "borderColor": "FFD1D5DB"
+  }
+}

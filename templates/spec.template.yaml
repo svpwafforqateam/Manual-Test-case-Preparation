@@ -1,0 +1,60 @@
+# ==============================================================================
+# QA Test Case Generation Input Spec Template
+# Copy to inputs/spec.yaml and fill in your feature details.
+# ==============================================================================
+
+applicationType: "Web Application / Micro-Frontend"
+featureName: "Feature Name Here"
+module: "Parent Module (e.g., Settings)"
+page: "Settings"
+subPage: "Feedback Settings"
+
+featurePlans:
+  - "Enterprise"
+  - "Premium"
+  - "Standard"
+  - "Lite"
+
+roles:
+  - "Admin"
+  - "Manager"
+  - "Staff"
+  - "Receptionist"
+
+includeUiAddons: true
+
+testingScope:
+  - "Validate field behaviour, input constraints, character limits, and data types"
+  - "Validate data acceptance, business logic, and state transitions"
+  - "Validate UI/UX consistency and visual parity against attached screenshots"
+  - "Validate error messages, validation banners, and toast notifications"
+  - "Validate RBAC, plan gating, and multi-location isolation"
+
+globalBusinessRules:
+  - "Rule 1: Describe global rule, numeric limits, or exact error copy here"
+
+referenceFiles:
+  # Filenames inside inputs/files/ (verified during Stage 2)
+  # - "prd.md"
+
+referenceImages:
+  # Filenames inside inputs/images/ (verified during Stage 3)
+  # - "screen_main.png"
+
+scenarios:
+  - scenarioId: "SCN_01"
+    title: "Main Scenario Title"
+    subPage: "Optional Sub-Page Override"
+    description: |
+      Detailed functional description, user story, and business logic.
+    acceptanceCriteria:
+      - "AC 1: Exact observable behavior and boundary constraints"
+      - "AC 2: Exact validation error message or state transition"
+    businessRules:
+      - "Specific rule, exact value, character limit, or calculation"
+    relatedFiles: []
+    relatedImages: []
+    subScenarios:
+      - subScenarioId: "SCN_01.1"
+        title: "First Sub-Scenario Branch"
+        details: "Specific flow, toggle, or field group to test"

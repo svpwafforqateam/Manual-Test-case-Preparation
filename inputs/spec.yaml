@@ -1,0 +1,101 @@
+applicationType: "Web Application / Micro-Frontend"
+featureName: "Customer Feedback Notification Settings"
+module: "Settings"
+page: "Settings"
+subPage: "Feedback Settings"
+
+featurePlans:
+  - "Enterprise"
+  - "Premium"
+  - "Standard"
+  - "Lite"
+
+roles:
+  - "Admin"
+  - "Manager"
+  - "Receptionist"
+  - "Staff"
+
+includeUiAddons: true
+
+testingScope:
+  - "Validate toggle state persistence, email/SMS input constraints, character limits, and data types"
+  - "Validate plan gating (Enterprise/Premium vs Lite), role permissions (Admin/Manager vs Receptionist/Staff), and multi-location isolation"
+  - "Validate UI/UX consistency, primary/secondary button states, cursor behavior, and visual parity against attached screenshots"
+  - "Validate exact inline validation copy, success toast notifications, and browser refresh persistence"
+
+globalBusinessRules:
+  - "Only Admin and Manager roles with Settings Edit permission can modify Feedback Settings; Receptionist and Staff receive 403 Forbidden on API mutations."
+  - "Feedback Settings are scoped per active salon location/branch unless HQ global override is enabled."
+  - "Lite plan users see an upgrade lock banner and cannot enable SMS feedback alerts."
+
+referenceFiles:
+  - "feedback_prd.md"
+  - "api_contract.json"
+
+referenceImages:
+  - "feedback_settings_screen.png"
+
+scenarios:
+  - scenarioId: "SCN_01"
+    title: "Enable & Configure Feedback Email Notification"
+    description: |
+      Admin enables the Customer Feedback Notification toggle and configures up to 5 comma-separated
+      recipient email addresses along with an optional custom email subject (max 120 characters).
+      Saving persists configuration per location and displays toast "Feedback settings saved successfully".
+    acceptanceCriteria:
+      - 'Toggling "Enable Feedback Notification" ON reveals Email Notification section and enables the Save Changes button.'
+      - "Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error \"Maximum 5 recipient email addresses allowed\"."
+      - "Email Subject field allows 1 to 120 characters; entering 121 characters blocks submission with \"Subject cannot exceed 120 characters\"."
+      - "Clicking \"Save Changes\" sends PUT /api/v1/settings/feedback, persists settings across F5 refresh, and shows toast \"Feedback settings saved successfully\"."
+    businessRules:
+      - "Leading and trailing spaces around comma-separated email addresses must be trimmed before validation."
+      - "Duplicate email addresses in the recipient list are rejected with \"Duplicate email address detected\"."
+    exactValues:
+      - "Maximum 5 recipient email addresses allowed"
+      - "Subject cannot exceed 120 characters"
+      - "Feedback settings saved successfully"
+      - "120 characters"
+    relatedFiles:
+      - "feedback_prd.md"
+      - "api_contract.json"
+    relatedImages:
+      - "feedback_settings_screen.png"
+    subScenarios:
+      - subScenarioId: "SCN_01.1"
+        title: "Feedback Master Toggle & Persistence"
+        details: "Default toggle state, enabling/disabling toggle, dependent field visibility, and state reload."
+      - subScenarioId: "SCN_01.2"
+        title: "Recipient Email & Subject Validation Rules"
+        details: "Single email, 5-email boundary, 6-email overflow, malformed email, duplicates, whitespace trimming, and 120-char subject boundary."
+
+  - scenarioId: "SCN_02"
+    title: "SMS Feedback Trigger & Plan/Role Access Control"
+    description: |
+      Admin configures automatic SMS feedback dispatch delay (0 to 72 hours after checkout) for
+      Standard, Premium, and Enterprise plans. Lite plan displays an upgrade prompt and locks SMS controls.
+      Non-authorized roles (Receptionist, Staff) cannot save changes via UI or direct API calls.
+    acceptanceCriteria:
+      - "Dispatch Delay field accepts integer hours from 0 to 72 (default 2 hours); negative values or values above 72 show \"Delay must be between 0 and 72 hours\"."
+      - "Lite plan accounts see SMS section locked with upgrade CTA and cannot enable SMS feedback."
+      - "Receptionist and Staff roles have Save Changes hidden/disabled in UI and receive HTTP 403 Forbidden if invoking PUT /api/v1/settings/feedback directly."
+      - "Clicking Cancel with unsaved edits opens an unsaved-changes confirmation modal before discarding changes."
+    businessRules:
+      - "Zero (0) delay means send immediately upon POS invoice checkout completion."
+      - "Rapid double-clicking Save Changes must trigger only 1 PUT request (button enters loading state)."
+    exactValues:
+      - "Delay must be between 0 and 72 hours"
+      - "72 hours"
+      - "403 Forbidden"
+    relatedFiles:
+      - "feedback_prd.md"
+      - "api_contract.json"
+    relatedImages:
+      - "feedback_settings_screen.png"
+    subScenarios:
+      - subScenarioId: "SCN_02.1"
+        title: "SMS Dispatch Delay Boundaries & Checkout Trigger"
+        details: "0, 1, 2 (default), 72, -1, 73, non-numeric, and decimal delay values."
+      - subScenarioId: "SCN_02.2"
+        title: "Plan Gating, RBAC Enforcement & Unsaved Changes Guard"
+        details: "Lite vs Standard/Enterprise plan gating, Receptionist/Staff 403 enforcement, and Cancel confirmation modal."

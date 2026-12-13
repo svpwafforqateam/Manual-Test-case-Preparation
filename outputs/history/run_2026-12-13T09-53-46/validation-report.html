@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QA Verification & Coverage Report — Customer Feedback Notification Settings</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --navy: #1e3a5f;
+    --pass-bg: #dcfce7; --pass-ink: #166534;
+    --warn-bg: #fef3c7; --warn-ink: #92400e;
+    --fail-bg: #fee2e2; --fail-ink: #991b1b;
+    --info-bg: #e0f2fe; --info-ink: #075985;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5;
+  }
+  .container { max-width: 1360px; margin: 0 auto; }
+  .header {
+    background: var(--navy); color: #fff; padding: 24px 28px; border-radius: 12px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .header h1 { margin: 0 0 6px; font-size: 22px; }
+  .header-meta { font-size: 13px; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 16px; }
+  .gate-pill {
+    padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: 0.4px;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 16px; margin: 20px 0 24px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px;
+  }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .kpi-val { font-size: 28px; font-weight: 700; margin: 6px 0 4px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { margin: 0 0 14px; font-size: 17px; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .timeline {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+  }
+  .stage-box {
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #fbfdff;
+  }
+  .stage-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .stage-num { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .stage-name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  .stage-detail { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
+  code {
+    background: #f1f5f9; padding: 2px 6px; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+  }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .evidence { font-size: 12px; color: #475569; background: #f8fafc; border-left: 3px solid #cbd5e1; padding: 4px 8px; margin-top: 6px; }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .badge-pass { background: var(--pass-bg); color: var(--pass-ink); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .badge-fail { background: var(--fail-bg); color: var(--fail-ink); }
+  .pill-info { background: var(--info-bg); color: var(--info-ink); }
+  .pill-muted { background: #f1f5f9; color: #64748b; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .filters input {
+    padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; min-width: 240px;
+  }
+  .filter-btn {
+    padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+    cursor: pointer; font-size: 12px; font-weight: 600; color: #334155;
+  }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .empty-ok { text-align: center; padding: 24px; color: var(--pass-ink); font-weight: 600; }
+  .text-danger { color: var(--fail-ink); font-weight: 700; }
+  .muted { color: var(--muted); text-align: center; }
+  .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>QA Test Case Verification & Coverage Report</h1>
+      <div class="header-meta">
+        <span><strong>Feature:</strong> Customer Feedback Notification Settings</span>
+        <span><strong>Hierarchy:</strong> Settings ➔ Feedback Settings</span>
+        <span><strong>Run ID:</strong> run_2026-12-13T09-53-46</span>
+        <span><strong>Mode:</strong> existing</span>
+        <span><strong>Excel Deliverable:</strong> Customer_Feedback_Notification_Settings_TestCases.xlsx</span>
+      </div>
+    </div>
+    <div class="gate-pill badge-fail">GATE: FAIL</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Quality Score</div>
+      <div class="kpi-val">48<span style="font-size:15px;color:#64748b">/100</span></div>
+      <div class="kpi-sub">Repair loops run: 0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Scenario Coverage</div>
+      <div class="kpi-val">100%</div>
+      <div class="kpi-sub">2 / 2 scenarios covered</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Requirement Traceability</div>
+      <div class="kpi-val">74%</div>
+      <div class="kpi-sub">14 / 19 REQ-* covered</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Test Cases</div>
+      <div class="kpi-val">5</div>
+      <div class="kpi-sub">12-column merged Excel ready</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Hallucination Risks</div>
+      <div class="kpi-val" style="color:#166534">0</div>
+      <div class="kpi-sub">Semantic audit: Deterministic only</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Validation Defects</div>
+      <div class="kpi-val">5E / 4W</div>
+      <div class="kpi-sub">Duplicates flagged: 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>7-Stage Pipeline Execution Timeline</h2>
+    <div class="timeline">
+      <div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 1</span>
+          <span class="badge badge-pass">PASS</span>
+        </div>
+        <div class="stage-name">Input Spec Validation</div>
+        <div class="stage-detail">2 scenarios, 14 exact constraints, 0 errors</div>
+      </div>
+<div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 2</span>
+          <span class="badge badge-pass">PASS</span>
+        </div>
+        <div class="stage-name">Input File Validation</div>
+        <div class="stage-detail">2 files (2 valid, 2 chunks)</div>
+      </div>
+<div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 3</span>
+          <span class="badge badge-pass">PASS</span>
+        </div>
+        <div class="stage-name">Image &amp; UI Inventory</div>
+        <div class="stage-detail">1 images (0 grounded UI elements)</div>
+      </div>
+<div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 4</span>
+          <span class="badge badge-pass">PASS</span>
+        </div>
+        <div class="stage-name">Multi-Stage Input Splitting</div>
+        <div class="stage-detail">6 slices, 19 atomic REQ-* items</div>
+      </div>
+<div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 5</span>
+          <span class="badge badge-pass">PASS</span>
+        </div>
+        <div class="stage-name">Multi-Stage Generation</div>
+        <div class="stage-detail">5 test cases (1/1 slices)</div>
+      </div>
+<div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 6</span>
+          <span class="badge badge-fail">FAIL</span>
+        </div>
+        <div class="stage-name">Verification &amp; Validation</div>
+        <div class="stage-detail">Score 48/100 | 5 errors, 4 warnings</div>
+      </div>
+<div class="stage-box">
+        <div class="stage-top">
+          <span class="stage-num">Stage 7</span>
+          <span class="badge badge-pass">PASS</span>
+        </div>
+        <div class="stage-name">Excel &amp; Report Delivery</div>
+        <div class="stage-detail">Compiled Customer_Feedback_Notification_Settings_TestCases.xlsx (3 worksheets, merged hierarchy)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Defect & Hallucination Explorer</h2>
+    <div class="filters">
+      <input id="defectSearch" type="text" placeholder="Search defects, Rule ID, Case ID, Scenario..." />
+      <button class="filter-btn active" data-sev="ALL">All (9)</button>
+      <button class="filter-btn" data-sev="ERROR">Errors (5)</button>
+      <button class="filter-btn" data-sev="WARNING">Warnings (4)</button>
+      <button class="filter-btn" data-sev="INFO">Info (0)</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:105px">Defect ID</th>
+          <th style="width:155px">Rule / Layer</th>
+          <th style="width:95px">Severity</th>
+          <th style="width:150px">Scenario / Case</th>
+          <th>Message & Evidence</th>
+          <th style="width:280px">Remediation</th>
+        </tr>
+      </thead>
+      <tbody id="defectTableBody"><tr class="defect-row" data-sev="ERROR" data-layer="deterministic" data-search="def-0001 val-008 scn_01  uncovered requirement req-005 (scn_01#br_1): &quot;leading and trailing spaces around comma-separated email addresses must be trimmed before validation.&quot; add concrete test case(s) covering req-005 and cite &quot;req-005&quot; in sourcerefs.">
+          <td><code>DEF-0001</code></td>
+          <td><code>VAL-008</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-fail">ERROR</span></td>
+          <td>SCN_01</td>
+          <td>Uncovered requirement REQ-005 (SCN_01#BR_1): &quot;Leading and trailing spaces around comma-separated email addresses must be trimmed before validation.&quot;<div class="evidence">REQ-005</div></td>
+          <td>Add concrete test case(s) covering REQ-005 and cite &quot;REQ-005&quot; in sourceRefs.</td>
+        </tr>
+<tr class="defect-row" data-sev="ERROR" data-layer="deterministic" data-search="def-0002 val-008 scn_01  uncovered requirement req-010 (scn_01#val_4): &quot;exact value constraint: 120 characters&quot; add concrete test case(s) covering req-010 and cite &quot;req-010&quot; in sourcerefs.">
+          <td><code>DEF-0002</code></td>
+          <td><code>VAL-008</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-fail">ERROR</span></td>
+          <td>SCN_01</td>
+          <td>Uncovered requirement REQ-010 (SCN_01#VAL_4): &quot;Exact value constraint: 120 characters&quot;<div class="evidence">REQ-010</div></td>
+          <td>Add concrete test case(s) covering REQ-010 and cite &quot;REQ-010&quot; in sourceRefs.</td>
+        </tr>
+<tr class="defect-row" data-sev="ERROR" data-layer="deterministic" data-search="def-0003 val-008 scn_02  uncovered requirement req-015 (scn_02#br_1): &quot;zero (0) delay means send immediately upon pos invoice checkout completion.&quot; add concrete test case(s) covering req-015 and cite &quot;req-015&quot; in sourcerefs.">
+          <td><code>DEF-0003</code></td>
+          <td><code>VAL-008</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-fail">ERROR</span></td>
+          <td>SCN_02</td>
+          <td>Uncovered requirement REQ-015 (SCN_02#BR_1): &quot;Zero (0) delay means send immediately upon POS invoice checkout completion.&quot;<div class="evidence">REQ-015</div></td>
+          <td>Add concrete test case(s) covering REQ-015 and cite &quot;REQ-015&quot; in sourceRefs.</td>
+        </tr>
+<tr class="defect-row" data-sev="ERROR" data-layer="deterministic" data-search="def-0004 val-008 scn_02  uncovered requirement req-016 (scn_02#br_2): &quot;rapid double-clicking save changes must trigger only 1 put request (button enters loading state).&quot; add concrete test case(s) covering req-016 and cite &quot;req-016&quot; in sourcerefs.">
+          <td><code>DEF-0004</code></td>
+          <td><code>VAL-008</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-fail">ERROR</span></td>
+          <td>SCN_02</td>
+          <td>Uncovered requirement REQ-016 (SCN_02#BR_2): &quot;Rapid double-clicking Save Changes must trigger only 1 PUT request (button enters loading state).&quot;<div class="evidence">REQ-016</div></td>
+          <td>Add concrete test case(s) covering REQ-016 and cite &quot;REQ-016&quot; in sourceRefs.</td>
+        </tr>
+<tr class="defect-row" data-sev="ERROR" data-layer="deterministic" data-search="def-0005 val-008 scn_02  uncovered requirement req-019 (scn_02#val_3): &quot;exact value constraint: 403 forbidden&quot; add concrete test case(s) covering req-019 and cite &quot;req-019&quot; in sourcerefs.">
+          <td><code>DEF-0005</code></td>
+          <td><code>VAL-008</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-fail">ERROR</span></td>
+          <td>SCN_02</td>
+          <td>Uncovered requirement REQ-019 (SCN_02#VAL_3): &quot;Exact value constraint: 403 Forbidden&quot;<div class="evidence">REQ-019</div></td>
+          <td>Add concrete test case(s) covering REQ-019 and cite &quot;REQ-019&quot; in sourceRefs.</td>
+        </tr>
+<tr class="defect-row" data-sev="WARNING" data-layer="deterministic" data-search="def-0006 val-009 scn_01  exact value/copy &quot;5322 email&quot; from spec (con-006) was not explicitly verified in any test case for scn_01. include exact value &quot;5322 email&quot; in test data or expected result for scn_01.">
+          <td><code>DEF-0006</code></td>
+          <td><code>VAL-009</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td>SCN_01</td>
+          <td>Exact value/copy &quot;5322 email&quot; from spec (CON-006) was not explicitly verified in any test case for SCN_01.<div class="evidence">Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error &quot;Maximum 5 recipi</div></td>
+          <td>Include exact value &quot;5322 email&quot; in Test Data or Expected Result for SCN_01.</td>
+        </tr>
+<tr class="defect-row" data-sev="WARNING" data-layer="deterministic" data-search="def-0007 val-009 scn_01  exact value/copy &quot;5 emails&quot; from spec (con-007) was not explicitly verified in any test case for scn_01. include exact value &quot;5 emails&quot; in test data or expected result for scn_01.">
+          <td><code>DEF-0007</code></td>
+          <td><code>VAL-009</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td>SCN_01</td>
+          <td>Exact value/copy &quot;5 emails&quot; from spec (CON-007) was not explicitly verified in any test case for SCN_01.<div class="evidence">Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error &quot;Maximum 5 recipi</div></td>
+          <td>Include exact value &quot;5 emails&quot; in Test Data or Expected Result for SCN_01.</td>
+        </tr>
+<tr class="defect-row" data-sev="WARNING" data-layer="deterministic" data-search="def-0008 val-009 scn_01  exact value/copy &quot;121 characters&quot; from spec (con-008) was not explicitly verified in any test case for scn_01. include exact value &quot;121 characters&quot; in test data or expected result for scn_01.">
+          <td><code>DEF-0008</code></td>
+          <td><code>VAL-009</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td>SCN_01</td>
+          <td>Exact value/copy &quot;121 characters&quot; from spec (CON-008) was not explicitly verified in any test case for SCN_01.<div class="evidence">Email Subject field allows 1 to 120 characters; entering 121 characters blocks submission with &quot;Subject cannot exceed 120 characters&quot;.</div></td>
+          <td>Include exact value &quot;121 characters&quot; in Test Data or Expected Result for SCN_01.</td>
+        </tr>
+<tr class="defect-row" data-sev="WARNING" data-layer="deterministic" data-search="def-0009 val-009 scn_01  exact value/copy &quot;duplicate email address detected&quot; from spec (con-010) was not explicitly verified in any test case for scn_01. include exact value &quot;duplicate email address detected&quot; in test data or expected result for scn_01.">
+          <td><code>DEF-0009</code></td>
+          <td><code>VAL-009</code><div class="sub">deterministic · coverage</div></td>
+          <td><span class="badge badge-warn">WARNING</span></td>
+          <td>SCN_01</td>
+          <td>Exact value/copy &quot;Duplicate email address detected&quot; from spec (CON-010) was not explicitly verified in any test case for SCN_01.<div class="evidence">Duplicate email addresses in the recipient list are rejected with &quot;Duplicate email address detected&quot;.</div></td>
+          <td>Include exact value &quot;Duplicate email address detected&quot; in Test Data or Expected Result for SCN_01.</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Scenario Coverage Breakdown</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario ID</th>
+          <th>Scenario Title</th>
+          <th>Sub-Scenarios</th>
+          <th>Cases</th>
+          <th>Reqs Covered</th>
+          <th>Techniques</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody><tr>
+      <td><code>SCN_01</code></td>
+      <td><strong>Enable &amp; Configure Feedback Email Notification</strong></td>
+      <td>2</td>
+      <td><strong>3</strong></td>
+      <td>8 / 10</td>
+      <td>—</td>
+      <td><span class="badge badge-warn">PARTIAL</span></td>
+    </tr>
+<tr>
+      <td><code>SCN_02</code></td>
+      <td><strong>SMS Feedback Trigger &amp; Plan/Role Access Control</strong></td>
+      <td>2</td>
+      <td><strong>2</strong></td>
+      <td>6 / 9</td>
+      <td>—</td>
+      <td><span class="badge badge-warn">PARTIAL</span></td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Design Techniques Matrix (10 Formal Techniques)</h2>
+      <table>
+        <thead><tr><th>Code</th><th>Technique</th><th>Coverage</th></tr></thead>
+        <tbody><tr>
+        <td><code>EP</code></td>
+        <td><strong>Equivalence Partitioning</strong><div class="sub">Partition inputs into valid and invalid equivalence classes (e.g., valid characters vs. invalid symbols; valid email vs. malformed syntax).</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>BVA</code></td>
+        <td><strong>Boundary Value Analysis</strong><div class="sub">Test 2-point and 3-point boundaries: Min, Min-1, Min+1, Max, Max-1, Max+1, Zero, and Negative limits.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DT</code></td>
+        <td><strong>Decision Table Testing</strong><div class="sub">Construct condition/rule combinations for complex business rules, pricing tiers, conditional discounts, and compound permissions.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>ST</code></td>
+        <td><strong>State Transition Testing</strong><div class="sub">Validate all lifecycle state changes, valid triggers, and blocked/illegal state jumps (e.g., Draft -&gt; Active -&gt; Inactive -&gt; Archived -&gt; Deleted).</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>UC</code></td>
+        <td><strong>Use Case &amp; User Journey Flow</strong><div class="sub">Test end-to-end real-world user workflows and multi-step business transactions from start to finish.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>EG</code></td>
+        <td><strong>Error Guessing &amp; Defensive Testing</strong><div class="sub">Anticipate developer blind spots, unexpected inputs, rapid double-clicks, session timeouts, unsupported file formats, and boundary overflows.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>PW</code></td>
+        <td><strong>Pairwise / Combinatorial Testing</strong><div class="sub">Test high-impact multi-filter, search, and dropdown combinations without redundant test explosion.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DA</code></td>
+        <td><strong>Domain Analysis &amp; Interdependent Variables</strong><div class="sub">Validate coupled field logic (e.g., Start Date &lt;= End Date, Min Price &lt;= Max Price, Deposit &lt;= Total Amount).</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>CRUD</code></td>
+        <td><strong>CRUD &amp; Full Lifecycle Matrix</strong><div class="sub">Validate Create, Read, Update, Soft Delete, Hard Delete, Restore, Cancel, Duplicate, and Bulk Actions.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>CTM</code></td>
+        <td><strong>Classification Tree Method</strong><div class="sub">Deconstruct multi-dimensional business parameters into tree-based test combinations.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Coverage Dimensions Matrix (19 Template v2 Dimensions)</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Dimension</th><th>Coverage</th></tr></thead>
+        <tbody><tr>
+        <td><code>DIM_01</code></td>
+        <td><strong>Positive / Happy Path Flows</strong><div class="sub">Standard valid workflows, default settings, and successful operations.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_02</code></td>
+        <td><strong>Negative &amp; Abuse Scenarios</strong><div class="sub">Mandatory field bypass, invalid formats, special character abuse, unauthorized operations.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_03</code></td>
+        <td><strong>Functional &amp; Business Logic</strong><div class="sub">Core calculations, business rules, discount caps, tax-inclusive/exclusive calculations, and rounding rules.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_04</code></td>
+        <td><strong>Boundary Value Analysis &amp; Extremes</strong><div class="sub">Max text length, numeric capacity, zero values, empty states, and pagination edges.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_05</code></td>
+        <td><strong>Concurrency, Race Conditions &amp; Rapid Actions</strong><div class="sub">Double-clicking Submit or Pay, debouncing validation, simultaneous edits by two users.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_06</code></td>
+        <td><strong>Data Validation, Unicode &amp; Security Injections</strong><div class="sub">Leading/trailing whitespace trimming, XSS strings (&lt;script&gt;), SQLi characters, Emojis, and RTL text.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_07</code></td>
+        <td><strong>Role-Based Access Control (RBAC) &amp; Subscription Tiers</strong><div class="sub">Feature availability across plan tiers, role restrictions, and direct URL bypass prevention.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_08</code></td>
+        <td><strong>State Persistence &amp; Browser Navigation</strong><div class="sub">Browser refresh (F5), Back/Forward navigation, multi-tab synchronization, and session/JWT expiration.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_09</code></td>
+        <td><strong>UI / UX &amp; Screenshot Visual Parity</strong><div class="sub">Alignment, responsive viewports (Desktop, Tablet, Mobile), zoom levels (100%, 125%, 200%), truncated text, and loading/disabled states.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_10</code></td>
+        <td><strong>Error Handling &amp; Graceful Degradation</strong><div class="sub">Exact inline error copy, validation banners, toast feedback, slow network (3G), network drop, and API 4xx/5xx failure handling.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_11</code></td>
+        <td><strong>Date, Timezone &amp; Localization</strong><div class="sub">Leap year (Feb 29), month-end transitions, DST shifts, store timezone vs. browser timezone, and cross-timezone scheduling.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_12</code></td>
+        <td><strong>Regression Impact &amp; Backward Compatibility</strong><div class="sub">Legacy record preservation, dependent module synchronization, and database migration safety.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_13</code></td>
+        <td><strong>Multi-Location &amp; Franchise Isolation</strong><div class="sub">Switching active location/branch, HQ global settings vs. location overrides, cross-branch data isolation, cross-branch redemption.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_14</code></td>
+        <td><strong>Plan Gating, Add-Ons &amp; Downgrade Lifecycle</strong><div class="sub">Feature lock/upsell modal for restricted tiers, plan downgrade data preservation, trial expiry, and SMS/WhatsApp/Email credit exhaustion.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_15</code></td>
+        <td><strong>Granular Custom Roles, PII Masking &amp; Permission Revocation</strong><div class="sub">Granular View/Create/Edit/Delete/Export permissions, client phone/email masking, no PII leaks in URL/export, 403 enforcement, live revocation.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_16</code></td>
+        <td><strong>Salon Financial, Tax &amp; Billing Integrity</strong><div class="sub">Multi-tax rules, split payments, partial refunds, voids, bill reopen, staff commission recalculations, rounding precision, multi-currency.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_17</code></td>
+        <td><strong>Omnichannel Notifications &amp; Public Client Flows</strong><div class="sub">Email/SMS (DLT, GSM-7 vs Unicode)/WhatsApp delivery &amp; opt-out, public client links, expired/tampered tokens, duplicate submission prevention.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_18</code></td>
+        <td><strong>Micro-Frontend / Host Integration, Downstream Sync &amp; Audit Logs</strong><div class="sub">Deep-linking, URL query sync, PHP/Angular host to React MFE sidebar handoff, shared auth, downstream sync to Reports/Dashboard/Calendar/POS/Audit logs.</div></td>
+        <td><span class="badge badge-warn">0 cases</span></td>
+      </tr>
+<tr>
+        <td><code>DIM_19</code></td>
+        <td><strong>Print, Receipt &amp; Email Rendering</strong><div class="sub">A4 vs. Thermal Receipt (80mm/58mm) print formatting, PDF generation with long/Unicode text, transactional email client rendering.</div></td>
+        <td><span class="badge pill-muted">Not Triggered</span></td>
+      </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Atomic Requirement Traceability Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:110px">Req ID</th>
+          <th style="width:110px">Scenario</th>
+          <th>Requirement / Rule</th>
+          <th style="width:240px">Covering Case IDs</th>
+          <th style="width:105px">Status</th>
+        </tr>
+      </thead>
+      <tbody><tr data-trace-status="COVERED">
+      <td><code>REQ-001</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Toggling &quot;Enable Feedback Notification&quot; ON reveals Email Notification section and enables the Save Changes button.</td>
+      <td><code>TC_001</code> <code>TC_002</code> <code>TC_003</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-002</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Recipient Email field accepts 1 to 5 comma-separated valid RFC-5322 email addresses; exceeding 5 emails shows inline error &quot;Maximum 5 recipient email addresses allowed&quot;.</td>
+      <td><code>TC_002</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-003</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Email Subject field allows 1 to 120 characters; entering 121 characters blocks submission with &quot;Subject cannot exceed 120 characters&quot;.</td>
+      <td><code>TC_003</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-004</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Clicking &quot;Save Changes&quot; sends PUT /api/v1/settings/feedback, persists settings across F5 refresh, and shows toast &quot;Feedback settings saved successfully&quot;.</td>
+      <td><code>TC_001</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="GAP">
+      <td><code>REQ-005</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Leading and trailing spaces around comma-separated email addresses must be trimmed before validation.</td>
+      <td><span class="text-danger">NONE</span></td>
+      <td><span class="badge badge-fail">GAP</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-006</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Duplicate email addresses in the recipient list are rejected with &quot;Duplicate email address detected&quot;.</td>
+      <td><code>TC_002</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-007</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Exact value constraint: Maximum 5 recipient email addresses allowed</td>
+      <td><code>TC_002</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-008</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Exact value constraint: Subject cannot exceed 120 characters</td>
+      <td><code>TC_003</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-009</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Exact value constraint: Feedback settings saved successfully</td>
+      <td><code>TC_001</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="GAP">
+      <td><code>REQ-010</code></td>
+      <td><code>SCN_01</code></td>
+      <td>Exact value constraint: 120 characters</td>
+      <td><span class="text-danger">NONE</span></td>
+      <td><span class="badge badge-fail">GAP</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-011</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Dispatch Delay field accepts integer hours from 0 to 72 (default 2 hours); negative values or values above 72 show &quot;Delay must be between 0 and 72 hours&quot;.</td>
+      <td><code>TC_004</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-012</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Lite plan accounts see SMS section locked with upgrade CTA and cannot enable SMS feedback.</td>
+      <td><code>TC_005</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-013</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Receptionist and Staff roles have Save Changes hidden/disabled in UI and receive HTTP 403 Forbidden if invoking PUT /api/v1/settings/feedback directly.</td>
+      <td><code>TC_005</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-014</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Clicking Cancel with unsaved edits opens an unsaved-changes confirmation modal before discarding changes.</td>
+      <td><code>TC_005</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="GAP">
+      <td><code>REQ-015</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Zero (0) delay means send immediately upon POS invoice checkout completion.</td>
+      <td><span class="text-danger">NONE</span></td>
+      <td><span class="badge badge-fail">GAP</span></td>
+    </tr>
+<tr data-trace-status="GAP">
+      <td><code>REQ-016</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Rapid double-clicking Save Changes must trigger only 1 PUT request (button enters loading state).</td>
+      <td><span class="text-danger">NONE</span></td>
+      <td><span class="badge badge-fail">GAP</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-017</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Exact value constraint: Delay must be between 0 and 72 hours</td>
+      <td><code>TC_004</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="COVERED">
+      <td><code>REQ-018</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Exact value constraint: 72 hours</td>
+      <td><code>TC_004</code></td>
+      <td><span class="badge badge-pass">COVERED</span></td>
+    </tr>
+<tr data-trace-status="GAP">
+      <td><code>REQ-019</code></td>
+      <td><code>SCN_02</code></td>
+      <td>Exact value constraint: 403 Forbidden</td>
+      <td><span class="text-danger">NONE</span></td>
+      <td><span class="badge badge-fail">GAP</span></td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Stage 2 — Validated Input Files</h2>
+      <table>
+        <thead><tr><th>File</th><th>MIME</th><th>Size</th><th>Extracted</th><th>Status</th></tr></thead>
+        <tbody><tr>
+          <td><strong>api_contract.json</strong></td>
+          <td><code>application/json</code></td>
+          <td>0.8 KB</td>
+          <td>1 chunks (877 chars)</td>
+          <td><span class="badge badge-pass">VALID</span></td>
+        </tr>
+<tr>
+          <td><strong>feedback_prd.md</strong></td>
+          <td><code>text/markdown</code></td>
+          <td>1.7 KB</td>
+          <td>1 chunks (1,725 chars)</td>
+          <td><span class="badge badge-pass">VALID</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Stage 3 — Grounded UI Screenshots</h2>
+      <table>
+        <thead><tr><th>Image</th><th>Resolution</th><th>Inventory</th><th>Sample Controls</th><th>Status</th></tr></thead>
+        <tbody><tr>
+          <td><strong>feedback_settings_screen.png</strong></td>
+          <td>1280 × 760px</td>
+          <td>0 elements</td>
+          <td>—</td>
+          <td><span class="badge badge-pass">VALID</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    Generated by QA Test Case Verification &amp; Validation Pipeline (Template v2 Compliant) · Test Cases delivered exclusively in styled Excel (<code>Customer_Feedback_Notification_Settings_TestCases.xlsx</code>).
+  </div>
+</div>
+<script>
+  (function() {
+    let activeSev = "ALL";
+    const searchInput = document.getElementById("defectSearch");
+    const buttons = document.querySelectorAll(".filter-btn");
+    const rows = document.querySelectorAll(".defect-row");
+
+    function applyFilters() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      rows.forEach((row) => {
+        const sev = row.getAttribute("data-sev");
+        const text = row.getAttribute("data-search") || "";
+        const sevOk = activeSev === "ALL" || sev === activeSev;
+        const qOk = !q || text.includes(q);
+        row.style.display = sevOk && qOk ? "" : "none";
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSev = btn.getAttribute("data-sev") || "ALL";
+        applyFilters();
+      });
+    });
+    if (searchInput) searchInput.addEventListener("input", applyFilters);
+  })();
+</script>
+</body>
+</html>

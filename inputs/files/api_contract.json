@@ -1,0 +1,19 @@
+{
+  "endpoint": "PUT /api/v1/settings/feedback",
+  "auth": "Bearer JWT + X-Location-Id header",
+  "requestSchema": {
+    "enabled": "boolean",
+    "emailEnabled": "boolean",
+    "recipientEmails": "string[] (min 1, max 5, unique valid emails)",
+    "emailSubject": "string (min 1, max 120 chars)",
+    "smsEnabled": "boolean (blocked on Lite plan)",
+    "smsDelayHours": "integer (0..72)"
+  },
+  "responses": {
+    "200": { "status": "ok", "message": "Feedback settings saved successfully" },
+    "400": { "status": "error", "code": "VALIDATION_ERROR" },
+    "403": { "status": "error", "code": "FORBIDDEN", "message": "Insufficient permissions or plan restriction" },
+    "429": { "status": "error", "code": "RATE_LIMITED" },
+    "500": { "status": "error", "code": "INTERNAL_ERROR" }
+  }
+}
